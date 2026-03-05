@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Újalkímia Spirituális Iskola</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #B8902A;
+      --gold-light: #D4AA4A;
+      --gold-pale: #F5EDD6;
+      --cream: #FDFAF4;
+      --cream-2: #F7F2E8;
+      --cream-3: #EFE8D8;
+      --text: #2A2318;
+      --text-mid: #5C4F3A;
+      --text-muted: #9A8E7A;
+      --border: #E0D5C0;
+    }
+    body { background: #fff; color: var(--text); font-family: 'Jost', sans-serif; font-weight: 300; }
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+    .text-gold { color: var(--gold); }
+
+    nav { background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+
+    .ornament { display: flex; align-items: center; gap: 14px; }
+    .ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); opacity: 0.5; }
+
+    .btn-gold { background: var(--gold); color: #fff; font-family: 'Jost', sans-serif; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; font-size: 0.72rem; transition: all 0.25s; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(184,144,42,0.25); }
+
+    .btn-outline { border: 1.5px solid var(--gold); color: var(--gold); font-family: 'Jost', sans-serif; font-weight: 400; letter-spacing: 0.06em; font-size: 0.75rem; transition: all 0.25s; background: transparent; }
+    .btn-outline:hover { background: var(--gold-pale); }
+
+    .hero-bg { background: radial-gradient(ellipse at 80% 20%, rgba(212,170,74,0.08) 0%, transparent 55%), var(--cream); }
+
+    .card { border: 1px solid var(--border); background: #fff; transition: all 0.25s; }
+    .card:hover { border-color: var(--gold-light); box-shadow: 0 4px 24px rgba(184,144,42,0.1); transform: translateY(-2px); }
+
+    .badge-live { background: rgba(184,144,42,0.1); border: 1px solid rgba(184,144,42,0.3); color: var(--gold); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-online { background: rgba(60,120,180,0.08); border: 1px solid rgba(60,120,180,0.2); color: #3C78B4; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .topic-pill { background: #fff; border: 1px solid var(--border); transition: all 0.2s; }
+    .topic-pill:hover { border-color: var(--gold); background: var(--gold-pale); }
+
+    .testimonial { border-left: 3px solid var(--gold-light); background: var(--cream); }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-weight: 300; color: var(--gold); line-height: 1; }
+    .section-alt { background-color: var(--cream); }
+    .free-banner { background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+
+    [x-cloak] { display: none !important; }
+    .menu-overlay { background: rgba(253,250,244,0.98); backdrop-filter: blur(16px); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up   { animation: fadeUp 0.7s ease both; }
+    .fade-up-2 { animation: fadeUp 0.7s 0.15s ease both; }
+    .fade-up-3 { animation: fadeUp 0.7s 0.3s ease both; }
+
+    /* Hero image frame */
+    .hero-img-frame {
+      position: relative;
+      display: inline-block;
+    }
+    .hero-img-frame::before {
+      content: '';
+      position: absolute;
+      inset: -8px -8px 8px 8px;
+      border: 1.5px solid var(--gold-light);
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    /* Course image */
+    .course-img { width: 100%; height: 140px; object-fit: cover; object-position: center; }
+
+    /* Full-width image section */
+    .img-section { position: relative; overflow: hidden; }
+    .img-section-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(253,250,244,0.97) 40%, rgba(253,250,244,0.5) 70%, transparent 100%);
+    }
+    @media (max-width: 640px) {
+      .img-section-overlay { background: linear-gradient(to bottom, rgba(253,250,244,0.0) 0%, rgba(253,250,244,0.97) 55%, rgba(253,250,244,1) 100%); }
+    }
+
+    /* Founder photo */
+    .founder-photo { position: relative; }
+    .founder-photo::after {
+      content: '';
+      position: absolute;
+      bottom: -10px; right: -10px;
+      width: 60%; height: 60%;
+      border: 1.5px solid var(--gold-light);
+      opacity: 0.35;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body x-data="{ menuOpen: false }">
+
+  <!-- TOP BANNER -->
+  <div class="free-banner text-white text-center py-2.5 px-4">
+    <a href="#" class="text-xs font-medium tracking-wide flex items-center justify-center gap-2">
+      🎁 Bevezető képzésünket most ajándékba adjuk — kérd ingyenesen →
+    </a>
+  </div>
+
+  <!-- NAV -->
+  <nav class="sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="#" class="font-display text-xl font-light tracking-widest" style="color: var(--text);">
+        Újalkímia
+        <span class="block text-xs tracking-widest font-sans font-light" style="color: var(--text-muted); font-size: 0.58rem; letter-spacing: 0.2em; margin-top: -2px;">SPIRITUÁLIS ISKOLA</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#kepzesek" class="text-sm tracking-wide hover:text-gold transition-colors" style="color: var(--text-mid);">Képzések</a>
+        <a href="#temakörök" class="text-sm tracking-wide hover:text-gold transition-colors" style="color: var(--text-mid);">Témakörök</a>
+        <a href="#rolunk" class="text-sm tracking-wide hover:text-gold transition-colors" style="color: var(--text-mid);">Rólunk</a>
+        <a href="#" class="text-sm tracking-wide hover:text-gold transition-colors" style="color: var(--text-mid);">Fiókom</a>
+        <a href="#" class="btn-gold px-5 py-2.5 rounded-sm">Képzések</a>
+      </div>
+      <div class="flex md:hidden items-center gap-4">
+        <a href="#" style="color: var(--text-muted);">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </a>
+        <a href="#" class="relative" style="color: var(--text-muted);">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="absolute -top-1 -right-1 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center" style="background: var(--gold); font-size:9px;">0</span>
+        </a>
+        <button @click="menuOpen = true" style="color: var(--text-mid);">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBIL MENÜ -->
+  <div x-show="menuOpen" x-cloak
+       x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+       x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+       class="fixed inset-0 z-50 menu-overlay flex flex-col">
+    <div class="flex items-center justify-between px-4 h-14 border-b" style="border-color: var(--border);">
+      <span class="font-display text-xl font-light tracking-widest" style="color: var(--text);">Újalkímia</span>
+      <button @click="menuOpen = false" style="color: var(--text-muted);">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 flex flex-col justify-center px-8 gap-1">
+      <a href="#kepzesek" @click="menuOpen = false" class="py-5 font-display text-3xl font-light flex items-center justify-between border-b" style="color: var(--gold); border-color: var(--border);">Képzések <svg class="h-4 w-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#temakörök" @click="menuOpen = false" class="py-5 font-display text-3xl font-light flex items-center justify-between border-b" style="color: var(--text); border-color: var(--border);">Témakörök <svg class="h-4 w-4 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#rolunk" @click="menuOpen = false" class="py-5 font-display text-3xl font-light flex items-center justify-between border-b" style="color: var(--text); border-color: var(--border);">Rólunk <svg class="h-4 w-4 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#" @click="menuOpen = false" class="py-5 font-display text-3xl font-light flex items-center justify-between" style="color: var(--text);">Fiókom <svg class="h-4 w-4 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="px-8 pb-12 space-y-3">
+      <a href="#" class="btn-gold w-full py-3.5 rounded-sm flex items-center justify-center">🎁 Ingyenes bevezető képzés</a>
+      <a href="#kepzesek" @click="menuOpen = false" class="btn-outline w-full py-3 rounded-sm flex items-center justify-center">Képzési naptár</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- HERO — kép + szöveg                   -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="img-section" style="min-height: 480px;">
+    <!-- Háttérkép -->
+    <img
+      src="https://ujalkimia.hu/wp-content/uploads/2021/06/nyito_slider_img_0090.jpg"
+      alt="Egedi-Kovács Melinda"
+      class="absolute inset-0 w-full h-full object-cover object-top"
+      style="z-index:0;"
+    >
+    <div class="img-section-overlay" style="z-index:1;"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 py-20 md:py-28 flex flex-col md:flex-row items-end md:items-center gap-8">
+      <div class="w-full md:w-1/2">
+        <div class="fade-up">
+          <p class="text-xs tracking-widest uppercase mb-5" style="color: var(--gold);">Hermetikus önismeret · 21. század</p>
+          <h1 class="font-display text-5xl md:text-6xl font-light leading-tight mb-5" style="color: var(--text);">
+            Az alkimisták<br>
+            <em style="color: var(--gold);">titkos tudása</em><br>
+            a te kezedben
+          </h1>
+          <p class="text-base font-light leading-relaxed mb-8 max-w-sm" style="color: var(--text-mid);">
+            Több ezer éves szellemi hagyomány, amely ma is működik. Valódi önismeret, belső változás, tudatos életformálás.
+          </p>
+        </div>
+        <div class="fade-up-2 flex flex-col sm:flex-row gap-3">
+          <a href="#" class="btn-gold px-7 py-3.5 rounded-sm flex items-center justify-center gap-2">🎁 Ingyenes bevezető képzés</a>
+          <a href="#kepzesek" class="btn-outline px-7 py-3.5 rounded-sm flex items-center justify-center gap-2" style="background: rgba(255,255,255,0.7);">Következő képzések ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SÁV -->
+  <section class="border-y py-8 px-4" style="border-color: var(--border); background: var(--cream);">
+    <div class="max-w-2xl mx-auto grid grid-cols-4 gap-2 text-center">
+      <div>
+        <div class="stat-num text-3xl md:text-4xl">1000</div>
+        <div class="text-xs tracking-widest uppercase mt-1" style="color: var(--text-muted);">Előadás</div>
+      </div>
+      <div class="border-x" style="border-color: var(--border);">
+        <div class="stat-num text-3xl md:text-4xl">5000</div>
+        <div class="text-xs tracking-widest uppercase mt-1" style="color: var(--text-muted);">Hallgató</div>
+      </div>
+      <div class="border-r" style="border-color: var(--border);">
+        <div class="stat-num text-3xl md:text-4xl">2,5M</div>
+        <div class="text-xs tracking-widest uppercase mt-1" style="color: var(--text-muted);">Videó megtekintés</div>
+      </div>
+      <div>
+        <div class="stat-num text-3xl md:text-4xl">17K</div>
+        <div class="text-xs tracking-widest uppercase mt-1" style="color: var(--text-muted);">Követő</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- HAMAROSAN INDULÓ KÉPZÉSEK             -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="kepzesek" class="py-16 px-4 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <div class="ornament mb-3 max-w-sm mx-auto"><span class="text-xs tracking-widest" style="color: var(--text-muted);">⬡</span></div>
+      <h2 class="font-display text-3xl md:text-4xl font-light text-center mb-2" style="color: var(--text);">Hamarosan induló képzések</h2>
+      <p class="text-center text-sm mb-10" style="color: var(--text-muted);">Élő workshopok és online képzések — foglald le a helyed</p>
+
+      <div class="space-y-4">
+
+        <!-- Kártya 1 — képpel -->
+        <div class="card rounded-sm overflow-hidden cursor-pointer">
+          <img src="https://ujalkimia.hu/wp-content/uploads/2026/01/img_4141-269x202.jpg"
+               alt="Workshop fotó"
+               class="w-full h-40 object-cover object-center">
+          <div class="p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="badge-live px-2 py-0.5 rounded-sm">Élő workshop</span>
+              <span class="text-xs" style="color: var(--text-muted);">márc. 28–29.</span>
+            </div>
+            <h3 class="font-display text-xl font-light mb-1" style="color: var(--text);">Harmonikus kapcsolatok és Ideális Társ</h3>
+            <p class="text-sm mb-4" style="color: var(--text-muted);">Kapcsolatok témakör · 2 napos intenzív workshop</p>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-lg font-light text-gold">38 000 Ft</span>
+                <span class="text-xs ml-2" style="color: var(--text-muted);">vagy részletben</span>
+              </div>
+              <a href="#" class="btn-gold px-4 py-2 rounded-sm text-xs">Jelentkezem →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kártya 2 — képpel -->
+        <div class="card rounded-sm overflow-hidden cursor-pointer">
+          <img src="https://ujalkimia.hu/wp-content/uploads/2024/02/20230930_153900-01_webmeret-272x139.jpg"
+               alt="Online képzés"
+               class="w-full h-40 object-cover object-center">
+          <div class="p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="badge-online px-2 py-0.5 rounded-sm">Online</span>
+              <span class="text-xs" style="color: var(--text-muted);">ápr. 12.</span>
+            </div>
+            <h3 class="font-display text-xl font-light mb-1" style="color: var(--text);">Karma feldolgozás — 1. rész</h3>
+            <p class="text-sm mb-4" style="color: var(--text-muted);">Alapképzés · Online workshop · 6 óra</p>
+            <div class="flex items-center justify-between">
+              <div><span class="text-lg font-light text-gold">19 000 Ft</span></div>
+              <a href="#" class="btn-gold px-4 py-2 rounded-sm text-xs">Jelentkezem →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kártya 3 — képpel -->
+        <div class="card rounded-sm overflow-hidden cursor-pointer">
+          <img src="https://ujalkimia.hu/wp-content/uploads/2024/02/20230519_102403-01_webmeret-272x189.jpg"
+               alt="Workshop"
+               class="w-full h-40 object-cover object-center">
+          <div class="p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="badge-live px-2 py-0.5 rounded-sm">Élő workshop</span>
+              <span class="text-xs" style="color: var(--text-muted);">ápr. 26.</span>
+            </div>
+            <h3 class="font-display text-xl font-light mb-1" style="color: var(--text);">Avatar — Az ego és szerepeink alkímiája</h3>
+            <p class="text-sm mb-4" style="color: var(--text-muted);">Személyiség témakör · 1 napos workshop</p>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-lg font-light text-gold">24 000 Ft</span>
+                <span class="text-xs ml-2" style="color: var(--text-muted);">vagy részletben</span>
+              </div>
+              <a href="#" class="btn-gold px-4 py-2 rounded-sm text-xs">Jelentkezem →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="#" class="btn-outline px-6 py-3 rounded-sm inline-flex items-center gap-2">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Teljes képzési naptár
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- TÉMAKÖRÖK                             -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="temakörök" class="py-16 px-4 section-alt">
+    <div class="max-w-2xl mx-auto">
+      <div class="ornament mb-3 max-w-sm mx-auto"><span class="text-xs" style="color: var(--text-muted);">⬡</span></div>
+      <h2 class="font-display text-3xl md:text-4xl font-light text-center mb-2" style="color: var(--text);">Online képzések témakörök szerint</h2>
+      <p class="text-center text-sm mb-10" style="color: var(--text-muted);">Azonnal elérhető · Saját tempóban tanulható</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <a href="#" class="topic-pill rounded-sm p-4 flex flex-col gap-2">
+          <span class="text-gold text-2xl font-display">♀</span>
+          <span class="font-display text-lg font-light" style="color: var(--text);">Kapcsolatok</span>
+          <span class="text-xs" style="color: var(--text-muted);">Kama témakör</span>
+        </a>
+        <a href="#" class="topic-pill rounded-sm p-4 flex flex-col gap-2">
+          <span class="text-gold text-2xl font-display">◈</span>
+          <span class="font-display text-lg font-light" style="color: var(--text);">Anyagi teremtés</span>
+          <span class="text-xs" style="color: var(--text-muted);">Artha témakör</span>
+        </a>
+        <a href="#" class="topic-pill rounded-sm p-4 flex flex-col gap-2">
+          <span class="text-gold text-2xl font-display">⟳</span>
+          <span class="font-display text-lg font-light" style="color: var(--text);">Karma</span>
+          <span class="text-xs" style="color: var(--text-muted);">Feldolgozás</span>
+        </a>
+        <a href="#" class="topic-pill rounded-sm p-4 flex flex-col gap-2">
+          <span class="text-gold text-2xl font-display">◎</span>
+          <span class="font-display text-lg font-light" style="color: var(--text);">Személyiség</span>
+          <span class="text-xs" style="color: var(--text-muted);">Avatar témakör</span>
+        </a>
+        <a href="#" class="topic-pill rounded-sm p-4 flex flex-col gap-2">
+          <span class="text-gold text-2xl font-display">✦</span>
+          <span class="font-display text-lg font-light" style="color: var(--text);">Misztika</span>
+          <span class="text-xs" style="color: var(--text-muted);">Mélyebb rétegek</span>
+        </a>
+        <a href="#" class="topic-pill rounded-sm p-4 flex flex-col gap-2" style="border-color: var(--gold-light); background: var(--gold-pale);">
+          <span class="text-gold text-2xl font-display">⬡</span>
+          <span class="font-display text-lg font-light text-gold">Belső Iskola</span>
+          <span class="text-xs" style="color: var(--text-muted);">Egyéni beavatási út</span>
+        </a>
+      </div>
+      <div class="mt-3">
+        <a href="#" class="topic-pill rounded-sm p-4 flex items-center justify-between w-full">
+          <div>
+            <span class="font-display text-lg font-light" style="color: var(--text);">Laborok & Elvonulások</span>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Intenzív személyes fejlődés</p>
+          </div>
+          <svg class="h-5 w-5 text-gold opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- INGYENES BELÉPŐ                       -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="py-14 px-4 bg-white border-y" style="border-color: var(--border);">
+    <div class="max-w-lg mx-auto text-center">
+      <div class="text-3xl mb-4">🎁</div>
+      <h2 class="font-display text-3xl md:text-4xl font-light mb-3" style="color: var(--text);">Kezdd itt — ingyen</h2>
+      <p class="text-sm leading-relaxed mb-8" style="color: var(--text-mid);">Bevezető online képzésünket most ajándékba adjuk. Bármikor bekapcsolódhatsz, azonnali kezdéssel.</p>
+      <a href="#" class="btn-gold px-8 py-4 rounded-sm inline-flex items-center gap-3">Kérem az ingyenes képzést</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- ALAPÍTÓ — képpel                      -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="rolunk" class="py-16 px-4 section-alt">
+    <div class="max-w-2xl mx-auto">
+      <div class="ornament mb-10 max-w-sm mx-auto"><span class="text-xs" style="color: var(--text-muted);">⬡</span></div>
+
+      <!-- Desktop: oldalt a kép, mobil: felül kép -->
+      <div class="flex flex-col md:flex-row gap-10 items-start">
+
+        <!-- Fotó -->
+        <div class="founder-photo flex-shrink-0 mx-auto md:mx-0 relative" style="width: 200px;">
+          <img
+            src="https://ujalkimia.hu/wp-content/uploads/2022/09/dsc09134.jpg"
+            alt="Egedi-Kovács Melinda"
+            class="w-full object-cover rounded-sm relative z-10"
+            style="aspect-ratio: 3/4; object-position: center top;"
+          >
+        </div>
+
+        <!-- Szöveg -->
+        <div class="flex-1 text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase text-gold mb-2">Alapító</p>
+          <h3 class="font-display text-3xl font-light mb-0.5" style="color: var(--text);">Egedi-Kovács Melinda</h3>
+          <p class="font-display italic text-base mb-5" style="color: var(--gold-light);">Aletheia</p>
+          <p class="text-sm leading-relaxed mb-4" style="color: var(--text-mid);">
+            A hermetikus hagyomány beavatott ismerője, az Újalkímia módszer megalkotója. 1998-ban spirituális ébredése teljesen megváltoztatta az életét — azóta dolgozik azon, hogy a szellemi alkímia évezredes tudását a mai ember számára elérhetővé tegye.
+          </p>
+          <p class="text-sm leading-relaxed mb-8" style="color: var(--text-mid);">
+            Több mint 12 éve vezeti az Újalkímia Akadémiát, ahol közel 150 workshopot és 1000 előadást tartott, több mint 5000 hallgatónak.
+          </p>
+          <a href="#" class="btn-outline px-5 py-2.5 rounded-sm inline-flex items-center gap-2 text-sm">Megismerni az alapítót →</a>
+        </div>
+      </div>
+
+      <!-- Idézet -->
+      <div class="mt-14 text-center px-4">
+        <div class="text-3xl mb-4" style="color: var(--gold-light); opacity: 0.5;">"</div>
+        <blockquote class="font-display text-xl md:text-2xl font-light italic leading-relaxed" style="color: var(--text-mid);">
+          Az oktatás nem arról szól, hogy megtöltünk egy edényt,<br class="hidden md:block"> hanem hogy meggyújtunk egy tüzet.
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- HÁTTÉRKÉPES SZEKCIÓ — légkör          -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="img-section" style="min-height: 300px;">
+    <img
+      src="https://ujalkimia.hu/wp-content/uploads/2023/12/20230423_114437-01-jpeg-masolata.jpg"
+      alt="Csoport"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      style="z-index:0;"
+    >
+    <div class="absolute inset-0" style="background: rgba(253,250,244,0.75); z-index:1;"></div>
+    <div class="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
+      <p class="text-xs tracking-widest uppercase mb-4" style="color: var(--gold);">Közösség</p>
+      <h2 class="font-display text-3xl md:text-4xl font-light mb-4" style="color: var(--text);">Remek hangulatú szellemi közösség</h2>
+      <p class="text-sm leading-relaxed mb-8" style="color: var(--text-mid);">Egymást segítve, támogatva messzebbre lehet jutni. Csatlakozz a hallgatóink közösségéhez.</p>
+      <a href="#" class="btn-outline px-6 py-3 rounded-sm inline-flex items-center gap-2">Rólunk bővebben →</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- VÉLEMÉNYEK                            -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <div class="ornament mb-3 max-w-sm mx-auto"><span class="text-xs" style="color: var(--text-muted);">⬡</span></div>
+      <h2 class="font-display text-3xl font-light text-center mb-10" style="color: var(--text);">Hallgatóink mondják</h2>
+      <div class="space-y-4">
+        <div class="testimonial rounded-sm p-5">
+          <blockquote class="font-display text-lg font-light italic mb-4" style="color: var(--text);">"Ez az egyetlen önismereti rendszer, amellyel valóban változni tudtam. Nem ígéretek, hanem tapasztalat."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-medium" style="background: var(--gold);">K</div>
+            <div>
+              <div class="text-sm font-medium" style="color: var(--text);">Katalin, Budapest</div>
+              <div class="text-xs" style="color: var(--text-muted);">3 éve hallgató</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial rounded-sm p-5">
+          <blockquote class="font-display text-lg font-light italic mb-4" style="color: var(--text);">"Melinda tanítása mentes a közhelyektől. Jól érthető, mégis mélyen átalakító. Semmihez sem hasonlítható."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-medium" style="background: var(--gold);">M</div>
+            <div>
+              <div class="text-sm font-medium" style="color: var(--text);">Márton, Debrecen</div>
+              <div class="text-xs" style="color: var(--text-muted);">5 éve hallgató</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-8">
+        <a href="#" class="text-sm hover:underline" style="color: var(--gold);">Összes vélemény →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t pt-12 pb-8 px-4" style="border-color: var(--border); background: var(--cream);">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-10">
+        <div class="font-display text-2xl font-light tracking-widest mb-1" style="color: var(--text);">Újalkímia</div>
+        <p class="text-xs tracking-widest uppercase" style="color: var(--text-muted);">Spirituális Iskola</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-8 mb-10 text-sm">
+        <div>
+          <h4 class="uppercase tracking-widest text-xs mb-4 font-medium" style="color: var(--text-mid);">Képzések</h4>
+          <ul class="space-y-2" style="color: var(--text-muted);">
+            <li><a href="#" class="hover:text-gold transition-colors">Hamarosan induló</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Online képzések</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Laborok</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Belső Iskola</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="uppercase tracking-widest text-xs mb-4 font-medium" style="color: var(--text-mid);">Rólunk</h4>
+          <ul class="space-y-2" style="color: var(--text-muted);">
+            <li><a href="#" class="hover:text-gold transition-colors">Mi az Újalkímia</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Alapító</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Oktatók</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Vélemények</a></li>
+          </ul>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <h4 class="uppercase tracking-widest text-xs mb-4 font-medium" style="color: var(--text-mid);">Kapcsolat</h4>
+          <ul class="space-y-2" style="color: var(--text-muted);">
+            <li><a href="mailto:info@ujalkimia.hu" class="hover:text-gold transition-colors">info@ujalkimia.hu</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">ÁSZF</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Adatkezelés</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Impresszum</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ornament mb-6 opacity-40"></div>
+      <p class="text-center text-xs" style="color: var(--text-muted);">© 2025 Egedi-Kovács Melinda · Újalkímia Spirituális Iskola</p>
+    </div>
+  </footer>
+
+</body>
+</html>
